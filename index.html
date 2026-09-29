@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juan José Montero Alba | Executive Financial Director & CFO</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f5fa',
+              100: '#dbe7f2',
+              200: '#b9d2e7',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#080d1a',
+              gold: '#c29d59',
+              goldHover: '#ab8847'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border-color: #e2e8f0 !important;
+      }
+      .page-break-inside-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .page-break-after {
+        page-break-after: always;
+      }
+      a {
+        text-decoration: none !important;
+        color: inherit !important;
+      }
+      .executive-card {
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: none !important;
+      }
+    }
+    .badge-glow {
+      box-shadow: 0 0 15px -3px rgba(194, 157, 89, 0.3);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-900 text-slate-100 font-sans antialiased min-h-screen selection:bg-amber-500 selection:text-white">
+
+  <!-- Top Command Bar (Interactive & No-Print) -->
+  <header class="no-print sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-bold text-lg tracking-wider font-display shadow-sm">
+          JJ
+        </span>
+        <div>
+          <span class="font-display font-semibold text-slate-100 text-sm tracking-wide block">Juan José Montero Alba</span>
+          <span class="text-xs text-amber-400/90 font-medium tracking-wider uppercase" data-i18n="badge_title">CFO & Financial Operations Director</span>
+        </div>
+      </div>
+
+      <!-- Action Tools -->
+      <div class="flex items-center gap-3">
+        <!-- Filter Tabs for Focus (Web only) -->
+        <div class="hidden md:flex bg-slate-900/90 p-1 rounded-xl border border-slate-800 text-xs font-medium">
+          <button onclick="filterRoles('all')" id="btn-filter-all" class="px-3 py-1.5 rounded-lg text-slate-200 bg-slate-800 hover:text-white transition-all duration-200">
+            <span data-i18n="filter_all">Trayectoria Completa</span>
+          </button>
+          <button onclick="filterRoles('cfo')" id="btn-filter-cfo" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all duration-200">
+            <span data-i18n="filter_cfo">Alta Dirección (CFO/Head)</span>
+          </button>
+          <button onclick="filterRoles('tech')" id="btn-filter-tech" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all duration-200">
+            <span data-i18n="filter_tech">Automatización & IA</span>
+          </button>
+        </div>
+
+        <!-- Language Switcher Toggle -->
+        <div class="flex items-center bg-slate-800/80 rounded-xl p-1 border border-slate-700">
+          <button id="lang-es" onclick="switchLanguage('es')" class="px-3 py-1 text-xs font-semibold rounded-lg bg-amber-500 text-slate-950 shadow-sm transition">
+            ES
+          </button>
+          <button id="lang-en" onclick="switchLanguage('en')" class="px-3 py-1 text-xs font-semibold rounded-lg text-slate-300 hover:text-white transition">
+            EN
+          </button>
+        </div>
+
+        <!-- Export / Print to PDF Button -->
+        <button onclick="triggerPrintPDF()" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 px-4 py-2 rounded-xl text-xs font-bold tracking-wide uppercase shadow-lg shadow-amber-500/20 hover:shadow-amber-500/30 transition transform hover:-translate-y-0.5 active:translate-y-0">
+          <i class="fa-solid fa-file-pdf text-sm"></i>
+          <span data-i18n="btn_pdf">Descargar PDF Oficial</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- LEFT COLUMN: Executive Profile & Strategic Capabilities (lg:col-span-4) -->
+      <aside class="lg:col-span-4 space-y-6">
+        
+        <!-- Executive ID Card -->
+        <div class="bg-slate-950/70 rounded-2xl p-6 border border-slate-800 backdrop-blur-sm relative overflow-hidden executive-card">
+          <div class="absolute -right-12 -top-12 w-40 h-40 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+          <div class="flex flex-col items-center text-center pb-6 border-b border-slate-800/80">
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-500/20 via-slate-800 to-slate-900 border border-amber-500/30 flex items-center justify-center mb-4 shadow-lg shadow-amber-500/5">
+              <span class="font-display font-extrabold text-2xl tracking-wider text-amber-400">JJ</span>
+            </div>
+            
+            <h1 class="text-2xl font-bold font-display tracking-tight text-white">Juan José Montero Alba</h1>
+            <p class="text-sm text-amber-400 font-medium mt-1 font-display tracking-wide" data-i18n="hero_role">Chief Financial Officer | Controller Financiero</p>
+            <p class="text-xs text-slate-400 mt-2 max-w-xs leading-relaxed" data-i18n="hero_sub">Especialista en escalabilidad financiera, estructuración analítica, reporting en tiempo real e integración de IA y Automatización.</p>
+          </div>
+
+          <!-- Contact Matrix with Quick-Copy Buttons -->
+          <div class="py-5 border-b border-slate-800/80 space-y-3 text-xs">
+            <div class="flex items-center justify-between group">
+              <span class="text-slate-400 flex items-center gap-2">
+                <i class="fa-solid fa-envelope text-amber-500/80 w-4"></i> Email
+              </span>
+              <a href="mailto:jjmonalba@gmail.com" class="text-slate-200 hover:text-amber-400 font-medium transition truncate ml-2">jjmonalba@gmail.com</a>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400 flex items-center gap-2">
+                <i class="fa-solid fa-phone text-amber-500/80 w-4"></i> <span data-i18n="label_phone">Teléfono</span>
+              </span>
+              <a href="tel:+34611445499" class="text-slate-200 hover:text-amber-400 font-medium transition">+34 611 44 54 99</a>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400 flex items-center gap-2">
+                <i class="fa-solid fa-location-dot text-amber-500/80 w-4"></i> <span data-i18n="label_location">Ubicación</span>
+              </span>
+              <span class="text-slate-200 font-medium">Marbella - Estepona, Costa del Sol</span>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400 flex items-center gap-2">
+                <i class="fa-brands fa-linkedin text-amber-500/80 w-4"></i> LinkedIn
+              </span>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-amber-400 hover:underline font-semibold">
+                Perfil Oficial <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400 flex items-center gap-2">
+                <i class="fa-solid fa-id-card text-amber-500/80 w-4"></i> <span data-i18n="label_license">Movilidad</span>
+              </span>
+              <span class="text-slate-200 font-medium">B & A2 (Coche y moto)</span>
+            </div>
+          </div>
+
+          <!-- Key Metrics Badges -->
+          <div class="pt-5 grid grid-cols-2 gap-3 text-center">
+            <div class="p-3 bg-slate-900/90 rounded-xl border border-slate-800">
+              <div class="text-xl font-bold font-display text-amber-400">+€120M</div>
+              <div class="text-[11px] text-slate-400 uppercase tracking-wider font-medium mt-0.5" data-i18n="metric_rev">Facturación Mensual</div>
+            </div>
+            <div class="p-3 bg-slate-900/90 rounded-xl border border-slate-800">
+              <div class="text-xl font-bold font-display text-emerald-400">+12 Años</div>
+              <div class="text-[11px] text-slate-400 uppercase tracking-wider font-medium mt-0.5" data-i18n="metric_exp">Dirección Financiera</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core Financial & Strategic Competencies -->
+        <div class="bg-slate-950/70 rounded-2xl p-6 border border-slate-800 backdrop-blur-sm executive-card">
+          <h2 class="text-xs uppercase tracking-widest font-bold text-amber-400 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span data-i18n="title_core_skills">Competencias Estratégicas</span>
+          </h2>
+          
+          <div class="space-y-3 text-xs">
+            <div>
+              <div class="flex justify-between text-slate-300 font-medium mb-1">
+                <span data-i18n="skill_bi">Power BI & Cloud Data Feeds (Real-Time)</span>
+                <span class="text-amber-400 font-semibold">98%</span>
+              </div>
+              <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                <div class="bg-gradient-to-r from-amber-500 to-amber-400 h-1.5 rounded-full" style="width: 98%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-slate-300 font-medium mb-1">
+                <span data-i18n="skill_automation">Automatización (Python, Power Automate, IA)</span>
+                <span class="text-amber-400 font-semibold">94%</span>
+              </div>
+              <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                <div class="bg-gradient-to-r from-amber-500 to-amber-400 h-1.5 rounded-full" style="width: 94%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-slate-300 font-medium mb-1">
+                <span data-i18n="skill_consolidation">Consolidación Multidivisa & Fiscalidad Grupo</span>
+                <span class="text-amber-400 font-semibold">96%</span>
+              </div>
+              <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                <div class="bg-gradient-to-r from-amber-500 to-amber-400 h-1.5 rounded-full" style="width: 96%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-slate-300 font-medium mb-1">
+                <span data-i18n="skill_controlling">Contabilidad Analítica, Costos & Tesorería</span>
+                <span class="text-amber-400 font-semibold">99%</span>
+              </div>
+              <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                <div class="bg-gradient-to-r from-amber-500 to-amber-400 h-1.5 rounded-full" style="width: 99%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-slate-300 font-medium mb-1">
+                <span data-i18n="skill_mna">Operaciones Societarias & Due Diligence</span>
+                <span class="text-amber-400 font-semibold">92%</span>
+              </div>
+              <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                <div class="bg-gradient-to-r from-amber-500 to-amber-400 h-1.5 rounded-full" style="width: 92%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ERP & Software Tags -->
+          <div class="mt-6 pt-5 border-t border-slate-800/80">
+            <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3" data-i18n="title_tech_stack">Stack Tecnológico & ERPs</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200 text-[11px] font-medium">Power BI</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200 text-[11px] font-medium">Python (Fintech)</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200 text-[11px] font-medium">IA Agéntica</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200 text-[11px] font-medium">Power Automate</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200 text-[11px] font-medium">Harness</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200 text-[11px] font-medium">QuickBooks</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200 text-[11px] font-medium">Sage</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200 text-[11px] font-medium">A3 Software</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200 text-[11px] font-medium">Excel Avanzado</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200 text-[11px] font-medium">MySQL</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-200 text-[11px] font-medium">MS Project</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Languages & Governance -->
+        <div class="bg-slate-950/70 rounded-2xl p-6 border border-slate-800 backdrop-blur-sm executive-card">
+          <h2 class="text-xs uppercase tracking-widest font-bold text-amber-400 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-language"></i>
+            <span data-i18n="title_languages">Idiomas & Certificaciones</span>
+          </h2>
+          <div class="space-y-3 text-xs">
+            <div class="flex items-center justify-between p-2 rounded-lg bg-slate-900/60 border border-slate-800/80">
+              <span class="text-slate-200 font-semibold" data-i18n="lang_es_name">Español</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-950/70 text-emerald-400 border border-emerald-800/40 font-mono text-[10px]" data-i18n="level_native">Nativo</span>
+            </div>
+            <div class="flex items-center justify-between p-2 rounded-lg bg-slate-900/60 border border-slate-800/80">
+              <span class="text-slate-200 font-semibold" data-i18n="lang_en_name">Inglés</span>
+              <span class="px-2 py-0.5 rounded bg-amber-950/70 text-amber-300 border border-amber-800/40 font-mono text-[10px]" data-i18n="level_c2">C2 / Profesional Fluido</span>
+            </div>
+            <div class="flex items-center justify-between p-2 rounded-lg bg-slate-900/60 border border-slate-800/80">
+              <span class="text-slate-200 font-semibold" data-i18n="lang_fr_name">Francés</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700/40 font-mono text-[10px]" data-i18n="level_basic">Básico Profesional</span>
+            </div>
+          </div>
+
+          <!-- Academic Certifications Mini-List -->
+          <div class="mt-5 pt-4 border-t border-slate-800/80 space-y-2 text-xs">
+            <div class="flex gap-2 items-start">
+              <i class="fa-solid fa-award text-amber-500 mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-slate-200">Probability and Data</p>
+                <p class="text-slate-400 text-[11px]">Duke University (North Carolina)</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start">
+              <i class="fa-solid fa-award text-amber-500 mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-slate-200">Big Data Specialization</p>
+                <p class="text-slate-400 text-[11px]">University of California, San Diego</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- RIGHT COLUMN: Executive Summary, Golden Mile Role & Detailed Career Track (lg:col-span-8) -->
+      <section class="lg:col-span-8 space-y-8">
+        
+        <!-- Executive Executive Brief (Board Profile) -->
+        <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 rounded-2xl p-7 border border-slate-800 relative shadow-xl executive-card">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="p-2 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20">
+              <i class="fa-solid fa-briefcase text-lg"></i>
+            </span>
+            <h2 class="text-lg font-bold font-display text-white tracking-wide uppercase" data-i18n="title_summary">Perfil Ejecutivo & Visión Estratégica</h2>
+          </div>
+          
+          <p class="text-slate-300 text-sm leading-relaxed" data-i18n="summary_p1">
+            Director Financiero (CFO) y Controller de Alta Dirección con amplia trayectoria contrastada en la creación, reestructuración y optimización de departamentos financieros integrales desde cero. Líder estratégico con sólida experiencia gestionando volúmenes de facturación superiores a los 120M€ mensuales, con capacidad probada para transformar departamentos contables tradicionales en centros neurálgicos de analítica e inteligencia de negocio en tiempo real.
+          </p>
+          
+          <div class="mt-4 pt-4 border-t border-slate-800/80 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
+            <div class="flex gap-2 items-start">
+              <i class="fa-solid fa-check-circle text-emerald-400 mt-0.5"></i>
+              <span data-i18n="summary_bullet_1"><strong>Arquitectura de Reporting en la Nube:</strong> Modelado avanzado en Power BI conectado a bases de datos ERP y cloud feeds instantáneos para comités directivos.</span>
+            </div>
+            <div class="flex gap-2 items-start">
+              <i class="fa-solid fa-check-circle text-emerald-400 mt-0.5"></i>
+              <span data-i18n="summary_bullet_2"><strong>Automatización de Última Generación:</strong> Integración de agentes de IA, scripts en Python, Power Automate y Harness para conciliar y procesar flujos complejos con cero errores.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Career Milestones Header -->
+        <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+          <h2 class="text-base font-bold font-display uppercase tracking-wider text-slate-100 flex items-center gap-2">
+            <i class="fa-solid fa-timeline text-amber-400"></i>
+            <span data-i18n="title_experience">Experiencia Profesional & Liderazgo</span>
+          </h2>
+          <span class="text-xs text-slate-400" data-i18n="experience_count">Trayectoria Ejecutiva 2012 - 2026</span>
+        </div>
+
+        <!-- TIMELINE ENTRIES -->
+        <div class="space-y-6 relative before:absolute before:inset-0 before:left-4 before:w-0.5 before:bg-slate-800 pl-6 sm:pl-8">
+
+          <!-- 1. NEW ROLE: Golden Mile Lawyers, SLP -->
+          <article class="role-card relative bg-slate-950/80 rounded-2xl p-6 border-2 border-amber-500/40 shadow-lg shadow-amber-500/5 hover:border-amber-500/80 transition-all duration-300 page-break-inside-avoid executive-card" data-tags="cfo tech">
+            <div class="absolute -left-[31px] sm:-left-[39px] top-6 w-4 h-4 rounded-full bg-amber-400 ring-4 ring-slate-950 shadow-md"></div>
+            
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 mb-1" data-i18n="badge_latest">Última Experiencia / En Ejercicio</span>
+                <h3 class="text-lg font-bold text-white font-display" data-i18n="role1_title">Responsable Financiero / Head of Finance</h3>
+                <h4 class="text-sm font-semibold text-amber-400">Golden Mile Lawyers, SLP</h4>
+              </div>
+              <span class="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-300" data-i18n="role1_dates">
+                Diciembre 2025 - Actualmente
+              </span>
+            </div>
+
+            <p class="text-xs text-slate-400 mt-2 font-medium">Marbella & Costa del Sol, España</p>
+
+            <div class="mt-4 space-y-2 text-xs text-slate-300 leading-relaxed">
+              <p data-i18n="role1_desc1">
+                <strong>Creación integral del departamento contable y fiscal:</strong> Estructuración completa desde cero, asumiendo la migración masiva de datos procedentes de asesorías externas, depurando inconsistencias y saneando registros para garantizar fiabilidad regulatoria y de auditoría.
+              </p>
+              <p data-i18n="role1_desc2">
+                <strong>Innovación Tecnológica & Automatización Avanzada:</strong> Despliegue con éxito de contabilidad analítica por centros de coste, arquitectura de reporting financiero directivo en <strong>Power BI</strong> en tiempo real, e implementación de soluciones autónomas mediante <strong>scripts en Python, flujos en Power Automate, IA Agéntica y Harness</strong>.
+              </p>
+              <p data-i18n="role1_desc3">
+                <strong>Adopción & Gestión del Cambio:</strong> Liderazgo del cambio organizacional logrando la plena aceptación del nuevo ecosistema por parte de todo el equipo y socios de la firma. Control riguroso de impuestos, contabilidad de ciclo completo y estrategia corporativa.
+              </p>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-2 pt-3 border-t border-slate-900">
+              <span class="text-[10px] bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded border border-amber-500/20 font-medium">IA Agéntica</span>
+              <span class="text-[10px] bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded border border-amber-500/20 font-medium">Power BI Live Feeds</span>
+              <span class="text-[10px] bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded border border-amber-500/20 font-medium">Python & Harness</span>
+              <span class="text-[10px] bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded border border-amber-500/20 font-medium">Contabilidad Analítica</span>
+              <span class="text-[10px] bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded border border-amber-500/20 font-medium">Tax Compliance</span>
+            </div>
+          </article>
+
+          <!-- 2. Serneholt Holding Group -->
+          <article class="role-card relative bg-slate-950/70 rounded-2xl p-6 border border-slate-800 hover:border-slate-700 transition page-break-inside-avoid executive-card" data-tags="cfo tech">
+            <div class="absolute -left-[31px] sm:-left-[39px] top-6 w-4 h-4 rounded-full bg-slate-600 ring-4 ring-slate-950"></div>
+            
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-white font-display" data-i18n="role2_title">Responsable de Finanzas / Head of Finance</h3>
+                <h4 class="text-sm font-semibold text-amber-400">Serneholt Holding Group</h4>
+              </div>
+              <span class="text-xs font-mono font-medium px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800" data-i18n="role2_dates">
+                Enero 2025 - Noviembre 2025
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1 font-medium">Marbella, España</p>
+
+            <ul class="mt-3 space-y-1.5 text-xs text-slate-300 list-disc list-inside leading-relaxed">
+              <li data-i18n="role2_item1">Dirección integral de contabilidad, impuestos, facturación corporativa y liquidación / legalización de cuentas anuales ante el Registro Mercantil.</li>
+              <li data-i18n="role2_item2">Operaciones societarias: constitución, fusiones, disoluciones y trato directo con notarías y registros oficiales.</li>
+              <li data-i18n="role2_item3">Implantación de ecosistema de reporting automatizado en Power BI conectado directamente a las bases de datos ERP (P&L mensual, tesorería, ageing de deuda y saldos intercompany).</li>
+              <li data-i18n="role2_item4">Consolidación financiera del grupo y conciliación de saldos intragrupo entre jurisdicciones.</li>
+            </ul>
+          </article>
+
+          <!-- 3. CFO Vertix Petroleum -->
+          <article class="role-card relative bg-slate-950/70 rounded-2xl p-6 border border-slate-800 hover:border-slate-700 transition page-break-inside-avoid executive-card" data-tags="cfo">
+            <div class="absolute -left-[31px] sm:-left-[39px] top-6 w-4 h-4 rounded-full bg-slate-600 ring-4 ring-slate-950"></div>
+            
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-white font-display" data-i18n="role3_title">Chief Financial Officer (CFO)</h3>
+                <h4 class="text-sm font-semibold text-amber-400">Vertix Petroleum</h4>
+              </div>
+              <span class="text-xs font-mono font-medium px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800" data-i18n="role3_dates">
+                Julio 2024 - Noviembre 2024
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1 font-medium">Marbella, España</p>
+
+            <ul class="mt-3 space-y-1.5 text-xs text-slate-300 list-disc list-inside leading-relaxed">
+              <li data-i18n="role3_item1"><strong>Creación del Departamento Financiero:</strong> Estructuración integral desde cero, implementando automatización de facturación masiva, migración de ERP y configuración tributaria.</li>
+              <li data-i18n="role3_item2"><strong>Conciliación Bancaria Avanzada:</strong> Implantación de software de conciliación automática, reduciendo drásticamente las tasas de discrepancias contables.</li>
+              <li data-i18n="role3_item3"><strong>Finanzas Corporativas:</strong> Gestión de operaciones de capital, reestructuración de deuda, líneas de crédito y cumplimiento normativo estricto.</li>
+              <li data-i18n="role3_item4"><strong>Modelado Estratégico:</strong> Planificación multiescenario para guiar la toma de decisiones del Consejo de Administración en el sector energético.</li>
+            </ul>
+          </article>
+
+          <!-- 4. Professional Spain Consulting SL -->
+          <article class="role-card relative bg-slate-950/70 rounded-2xl p-6 border border-slate-800 hover:border-slate-700 transition page-break-inside-avoid executive-card" data-tags="all">
+            <div class="absolute -left-[31px] sm:-left-[39px] top-6 w-4 h-4 rounded-full bg-slate-700 ring-4 ring-slate-950"></div>
+            
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-white font-display" data-i18n="role4_title">Senior Advisor Financiero, Contable y Fiscal</h3>
+                <h4 class="text-sm font-semibold text-slate-300">Professional Spain Consulting SL</h4>
+              </div>
+              <span class="text-xs font-mono font-medium px-2.5 py-1 rounded bg-slate-900 text-slate-400 border border-slate-800" data-i18n="role4_dates">
+                Enero 2024 - Mayo 2024
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1 font-medium">Marbella, España</p>
+
+            <p class="mt-3 text-xs text-slate-300 leading-relaxed" data-i18n="role4_desc">
+              Asesoría de alto nivel para patrimonios y sociedades mercantiles. Presentación de escritos formales ante organismos tributarios (AEAT), inspecciones fiscales y declaraciones complejas (Modelos 100, 151, 200, 202, 130, 111, 190, 115, 180, 303, 390, 349, 347, 720 y 721).
+            </p>
+          </article>
+
+          <!-- 5. Klearing Ltd (International) -->
+          <article class="role-card relative bg-slate-950/70 rounded-2xl p-6 border border-slate-800 hover:border-slate-700 transition page-break-inside-avoid executive-card" data-tags="cfo">
+            <div class="absolute -left-[31px] sm:-left-[39px] top-6 w-4 h-4 rounded-full bg-slate-700 ring-4 ring-slate-950"></div>
+            
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-white font-display" data-i18n="role5_title">Financial Accountant & Group Controller</h3>
+                <h4 class="text-sm font-semibold text-amber-400">Klearing Ltd</h4>
+              </div>
+              <span class="text-xs font-mono font-medium px-2.5 py-1 rounded bg-slate-900 text-slate-400 border border-slate-800" data-i18n="role5_dates">
+                Octubre 2022 - Septiembre 2023
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1 font-medium">Marbella & Entornos Internacionales</p>
+
+            <ul class="mt-3 space-y-1 text-xs text-slate-300 list-disc list-inside leading-relaxed">
+              <li data-i18n="role5_item1">Consolidación financiera y control contable para filiales en Reino Unido, España y Suecia.</li>
+              <li data-i18n="role5_item2">Conciliación multidivisa entre inversores, préstamos intercompany, entidades financieras y proveedores.</li>
+              <li data-i18n="role5_item3">Supervisión del cumplimiento regulatorio internacional y reporting ejecutivo de grupo.</li>
+            </ul>
+          </article>
+
+          <!-- 6. Summary of Key Historic Roles (Consolidated Accordion / Grid) -->
+          <article class="role-card relative bg-slate-950/70 rounded-2xl p-6 border border-slate-800 transition page-break-inside-avoid executive-card" data-tags="all">
+            <div class="absolute -left-[31px] sm:-left-[39px] top-6 w-4 h-4 rounded-full bg-slate-800 ring-4 ring-slate-950"></div>
+            
+            <h3 class="text-base font-bold text-white font-display mb-3 flex items-center gap-2" data-i18n="title_historic">
+              <i class="fa-solid fa-layer-group text-amber-500"></i> Hitos y Cargos Clave en Trayectoria Previa
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
+              <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800/80">
+                <span class="font-bold text-white block">Marketflow LTD | CFO & Analista Financiero</span>
+                <span class="text-slate-400 text-[11px] block">2016 - 2018 | UK, Albania, Chipre y España</span>
+                <p class="text-slate-300 mt-1 leading-normal" data-i18n="hist_marketflow">Jefatura contable y financiera para grupo multinacional. Reporting directivo y consolidación transfronteriza.</p>
+              </div>
+
+              <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800/80">
+                <span class="font-bold text-white block">Moneytrans World S.A. | Big Data & Financial Analyst</span>
+                <span class="text-slate-400 text-[11px] block">2016 - 2017 | Málaga, España</span>
+                <p class="text-slate-300 mt-1 leading-normal" data-i18n="hist_moneytrans">Gestión de grandes volúmenes de datos, análisis de precios y márgenes de divisas, objetivos comerciales regionales.</p>
+              </div>
+
+              <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800/80">
+                <span class="font-bold text-white block">Banco Sabadell | Gestor de Banca</span>
+                <span class="text-slate-400 text-[11px] block">2020 - 2021 | Marbella, España</span>
+                <p class="text-slate-300 mt-1 leading-normal" data-i18n="hist_sabadell">Tesorería, CIRBE, documentación técnica ante Banco de España y formalización hipotecaria.</p>
+              </div>
+
+              <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800/80">
+                <span class="font-bold text-white block">ZM Capitalcorp & Mediterra Group | Malta</span>
+                <span class="text-slate-400 text-[11px] block">2017 | Fondo de Inversión y Marítimo</span>
+                <p class="text-slate-300 mt-1 leading-normal" data-i18n="hist_malta">Descuento de flujos de caja para cartera de proyectos de inversión y estructuras societarias offshore.</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Higher Education & Academic Background -->
+        <div class="bg-slate-950/70 rounded-2xl p-7 border border-slate-800 executive-card page-break-inside-avoid">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="p-2 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20">
+              <i class="fa-solid fa-graduation-cap text-lg"></i>
+            </span>
+            <h2 class="text-base font-bold font-display text-white tracking-wide uppercase" data-i18n="title_education">Formación Universitaria & Postgrado</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/90 border border-amber-500/40 relative shadow-lg shadow-amber-500/5">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-amber-400 font-mono text-xs font-bold" data-i18n="edu_ebis_dates">En curso · Sept 2027</span>
+                <span class="px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">Master Tech</span>
+              </div>
+              <h3 class="text-sm font-bold text-white leading-snug" data-i18n="edu_ebis_title">Máster en IA Agéntica e Hiperautomatización</h3>
+              <p class="text-xs text-amber-400/90 font-medium mt-1" data-i18n="edu_ebis_school">EBIS Business Tech School & Univ. Vitoria-Gasteiz</p>
+              <p class="text-[11px] text-slate-300 mt-2 leading-relaxed" data-i18n="edu_ebis_note">Especialización de vanguardia en desarrollo de agentes autónomos con IA, orquestación de flujos de hiperautomatización corporativa y optimización inteligente de procesos de negocio.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+              <span class="text-amber-400 font-mono text-xs font-bold">2010 - 2011</span>
+              <h3 class="text-sm font-bold text-white mt-1">Máster en Dirección Financiera</h3>
+              <p class="text-xs text-slate-300">ESIC Business & Marketing School</p>
+              <p class="text-[11px] text-slate-400 mt-2 leading-relaxed" data-i18n="edu_esic_note">Especialización en valoración de empresas, fusiones, tesorería estratégica y control de gestión.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+              <span class="text-amber-400 font-mono text-xs font-bold">2003 - 2009</span>
+              <h3 class="text-sm font-bold text-white mt-1">Licenciatura / Diplomatura en Ciencias Empresariales</h3>
+              <p class="text-xs text-slate-300">Universidad de Málaga (UMA)</p>
+              <p class="text-[11px] text-slate-400 mt-2 leading-relaxed" data-i18n="edu_uma_note">Fundamentos de macro/microeconomía, contabilidad mercantil, matemáticas financieras y fiscalidad.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leadership, Athletics & Social Impact -->
+        <div class="bg-slate-950/70 rounded-2xl p-7 border border-slate-800 executive-card page-break-inside-avoid">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="p-2 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20">
+              <i class="fa-solid fa-medal text-lg"></i>
+            </span>
+            <h2 class="text-base font-bold font-display text-white tracking-wide uppercase" data-i18n="title_leadership">Liderazgo, Disciplina & Impacto Social</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <div class="p-3.5 bg-slate-900/60 rounded-xl border border-slate-800">
+              <i class="fa-solid fa-volleyball text-amber-400 mb-2 text-base"></i>
+              <h4 class="font-bold text-white mb-1" data-i18n="lead_title1">Deportista de Élite</h4>
+              <p class="text-slate-300 leading-relaxed text-[11px]" data-i18n="lead_desc1">Jugador profesional de voleibol UMA durante 2 años (3º de España). Junta Directiva Estepona Voley Club (2014). Disciplina, trabajo en equipo y resistencia al estrés.</p>
+            </div>
+
+            <div class="p-3.5 bg-slate-900/60 rounded-xl border border-slate-800">
+              <i class="fa-solid fa-chart-line text-amber-400 mb-2 text-base"></i>
+              <h4 class="font-bold text-white mb-1" data-i18n="lead_title2">Club de Bolsa UMA</h4>
+              <p class="text-slate-300 leading-relaxed text-[11px]" data-i18n="lead_desc2">Diversas posiciones de liderazgo, análisis fundamental y técnico en mercados de renta variable y derivados financieros.</p>
+            </div>
+
+            <div class="p-3.5 bg-slate-900/60 rounded-xl border border-slate-800">
+              <i class="fa-solid fa-hand-holding-heart text-amber-400 mb-2 text-base"></i>
+              <h4 class="font-bold text-white mb-1" data-i18n="lead_title3">Kind Surf (Voluntariado)</h4>
+              <p class="text-slate-300 leading-relaxed text-[11px]" data-i18n="lead_desc3">Terapia motriz en el mar para niños con parálisis cerebral y TEA. Compromiso humano y vocación de servicio.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legal & GDPR Consent Footnote -->
+        <footer class="pt-6 border-t border-slate-800 text-[10px] text-slate-400 leading-relaxed">
+          <p data-i18n="gdpr_text">
+            Por la presente, otorgo mi consentimiento para que mis datos personales incluidos en este currículum sean procesados con el fin exclusivo de procesos de selección y reclutamiento corporativo, en estricto cumplimiento del Artículo 6, apartado 1, letra a del Reglamento (UE) 2016/679 (RGPD).
+          </p>
+        </footer>
+
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Dictionaries for Spanish and English
+    const i18n = {
+      es: {
+        badge_title: "CFO & Dirección Financiera de Operaciones",
+        filter_all: "Trayectoria Completa",
+        filter_cfo: "Alta Dirección (CFO/Head)",
+        filter_tech: "Automatización & IA",
+        btn_pdf: "Descargar PDF Oficial",
+        hero_role: "Chief Financial Officer | Controller Financiero",
+        hero_sub: "Especialista en escalabilidad financiera, estructuración analítica, reporting en tiempo real e integración de IA y Automatización.",
+        label_phone: "Teléfono",
+        label_location: "Ubicación",
+        label_license: "Movilidad",
+        metric_rev: "Facturación Mensual",
+        metric_exp: "Dirección Financiera",
+        title_core_skills: "Competencias Estratégicas",
+        skill_bi: "Power BI & Cloud Data Feeds (Tiempo Real)",
+        skill_automation: "Automatización (Python, Power Automate, IA)",
+        skill_consolidation: "Consolidación Multidivisa & Fiscalidad Grupo",
+        skill_controlling: "Contabilidad Analítica, Costos & Tesorería",
+        skill_mna: "Operaciones Societarias & Due Diligence",
+        title_tech_stack: "Stack Tecnológico & ERPs",
+        title_languages: "Idiomas & Certificaciones",
+        lang_es_name: "Español",
+        level_native: "Nativo",
+        lang_en_name: "Inglés",
+        level_c2: "C2 / Profesional Fluido",
+        lang_fr_name: "Francés",
+        level_basic: "Básico Profesional",
+        title_summary: "Perfil Ejecutivo & Visión Estratégica",
+        summary_p1: "Director Financiero (CFO) y Controller de Alta Dirección con amplia trayectoria contrastada en la creación, reestructuración y optimización de departamentos financieros integrales desde cero. Líder estratégico con sólida experiencia gestionando volúmenes de facturación superiores a los 120M€ mensuales, con capacidad probada para transformar departamentos contables tradicionales en centros neurálgicos de analítica e inteligencia de negocio en tiempo real.",
+        summary_bullet_1: "Arquitectura de Reporting en la Nube: Modelado avanzado en Power BI conectado a bases de datos ERP y cloud feeds instantáneos para comités directivos.",
+        summary_bullet_2: "Automatización de Última Generación: Integración de agentes de IA, scripts en Python, Power Automate y Harness para conciliar y procesar flujos complejos con cero errores.",
+        title_experience: "Experiencia Profesional & Liderazgo",
+        experience_count: "Trayectoria Ejecutiva 2012 - 2026",
+        badge_latest: "Última Experiencia / En Ejercicio",
+        role1_title: "Responsable Financiero / Head of Finance",
+        role1_dates: "Diciembre 2025 - Actualmente",
+        role1_desc1: "Creación integral del departamento contable y fiscal: Estructuración completa desde cero, asumiendo la migración masiva de datos procedentes de asesorías externas, depurando inconsistencias y saneando registros para garantizar fiabilidad regulatoria y de auditoría.",
+        role1_desc2: "Innovación Tecnológica & Automatización Avanzada: Despliegue con éxito de contabilidad analítica por centros de coste, arquitectura de reporting financiero directivo en Power BI en tiempo real, e implementación de soluciones autónomas mediante scripts en Python, flujos en Power Automate, IA Agéntica y Harness.",
+        role1_desc3: "Adopción & Gestión del Cambio: Liderazgo del cambio organizacional logrando la plena aceptación del nuevo ecosistema por parte de todo el equipo y socios de la firma. Control riguroso de impuestos, contabilidad de ciclo completo y estrategia corporativa.",
+        role2_title: "Responsable de Finanzas / Head of Finance",
+        role2_dates: "Enero 2025 - Noviembre 2025",
+        role2_item1: "Dirección integral de contabilidad, impuestos, facturación corporativa y liquidación / legalización de cuentas anuales ante el Registro Mercantil.",
+        role2_item2: "Operaciones societarias: constitución, fusiones, disoluciones y trato directo con notarías y registros oficiales.",
+        role2_item3: "Implantación de ecosistema de reporting automatizado en Power BI conectado directamente a las bases de datos ERP (P&L mensual, tesorería, ageing de deuda y saldos intercompany).",
+        role2_item4: "Consolidación financiera del grupo y conciliación de saldos intragrupo entre jurisdicciones.",
+        role3_title: "Chief Financial Officer (CFO)",
+        role3_dates: "Julio 2024 - Noviembre 2024",
+        role3_item1: "Creación del Departamento Financiero: Estructuración integral desde cero, implementando automatización de facturación masiva, migración de ERP y configuración tributaria.",
+        role3_item2: "Conciliación Bancaria Avanzada: Implantación de software de conciliación automática, reduciendo drásticamente las tasas de discrepancias contables.",
+        role3_item3: "Finanzas Corporativas: Gestión de operaciones de capital, reestructuración de deuda, líneas de crédito y cumplimiento normativo estricto.",
+        role3_item4: "Modelado Estratégico: Planificación multiescenario para guiar la toma de decisiones del Consejo de Administración en el sector energético.",
+        role4_title: "Senior Advisor Financiero, Contable y Fiscal",
+        role4_dates: "Enero 2024 - Mayo 2024",
+        role4_desc: "Asesoría de alto nivel para patrimonios y sociedades mercantiles. Presentación de escritos formales ante organismos tributarios (AEAT), inspecciones fiscales y declaraciones complejas (Modelos 100, 151, 200, 202, 130, 111, 190, 115, 180, 303, 390, 349, 347, 720 y 721).",
+        role5_title: "Financial Accountant & Group Controller",
+        role5_dates: "Octubre 2022 - Septiembre 2023",
+        role5_item1: "Consolidación financiera y control contable para filiales en Reino Unido, España y Suecia.",
+        role5_item2: "Conciliación multidivisa entre inversores, préstamos intercompany, entidades financieras y proveedores.",
+        role5_item3: "Supervisión del cumplimiento regulatorio internacional y reporting ejecutivo de grupo.",
+        title_historic: "Hitos y Cargos Clave en Trayectoria Previa",
+        hist_marketflow: "Jefatura contable y financiera para grupo multinacional. Reporting directivo y consolidación transfronteriza.",
+        hist_moneytrans: "Gestión de grandes volúmenes de datos, análisis de precios y márgenes de divisas, objetivos comerciales regionales.",
+        hist_sabadell: "Tesorería, CIRBE, documentación técnica ante Banco de España y formalización hipotecaria.",
+        hist_malta: "Descuento de flujos de caja para cartera de proyectos de inversión y estructuras societarias offshore.",
+        title_education: "Formación Universitaria & Postgrado",
+        edu_ebis_dates: "En curso · Finalización Sept 2027",
+        edu_ebis_title: "Máster en IA Agéntica e Hiperautomatización",
+        edu_ebis_school: "EBIS Business Tech School & Univ. Vitoria-Gasteiz",
+        edu_ebis_note: "Especialización de vanguardia en desarrollo de agentes autónomos con IA, orquestación de flujos de hiperautomatización corporativa y optimización inteligente de procesos de negocio.",
+        edu_esic_note: "Especialización en valoración de empresas, fusiones, tesorería estratégica y control de gestión.",
+        edu_uma_note: "Fundamentos de macro/microeconomía, contabilidad mercantil, matemáticas financieras y fiscalidad.",
+        title_leadership: "Liderazgo, Disciplina & Impacto Social",
+        lead_title1: "Deportista de Élite",
+        lead_desc1: "Jugador profesional de voleibol UMA durante 2 años (3º de España). Junta Directiva Estepona Voley Club (2014). Disciplina, trabajo en equipo y resistencia al estrés.",
+        lead_title2: "Club de Bolsa UMA",
+        lead_desc2: "Diversas posiciones de liderazgo, análisis fundamental y técnico en mercados de renta variable y derivados financieros.",
+        lead_title3: "Kind Surf (Voluntariado)",
+        lead_desc3: "Terapia motriz en el mar para niños con parálisis cerebral y TEA. Compromiso humano y vocación de servicio.",
+        gdpr_text: "Por la presente, otorgo mi consentimiento para que mis datos personales incluidos en este currículum sean procesados con el fin exclusivo de procesos de selección y reclutamiento corporativo, en estricto cumplimiento del Artículo 6, apartado 1, letra a del Reglamento (UE) 2016/679 (RGPD)."
+      },
+      en: {
+        badge_title: "CFO & Head of Financial Operations",
+        filter_all: "Full Career History",
+        filter_cfo: "Executive Leadership (CFO/Head)",
+        filter_tech: "Automation & AI Focus",
+        btn_pdf: "Download Official PDF",
+        hero_role: "Chief Financial Officer | Executive Financial Controller",
+        hero_sub: "Specialist in corporate financial scalability, analytical structuring, real-time reporting, and AI/Process Automation integration.",
+        label_phone: "Phone",
+        label_location: "Location",
+        label_license: "Mobility",
+        metric_rev: "Monthly Billing Volume",
+        metric_exp: "Executive Experience",
+        title_core_skills: "Strategic Capabilities",
+        skill_bi: "Power BI & Real-Time Cloud Data Feeds",
+        skill_automation: "Workflow Automation (Python, Automate, AI)",
+        skill_consolidation: "Multicurrency Consolidation & Group Tax",
+        skill_controlling: "Cost Analytics, Controlling & Treasury",
+        skill_mna: "Corporate Operations & Due Diligence",
+        title_tech_stack: "Technology & ERP Systems",
+        title_languages: "Languages & Certifications",
+        lang_es_name: "Spanish",
+        level_native: "Native Speaker",
+        lang_en_name: "English",
+        level_c2: "C2 / Full Professional Proficiency",
+        lang_fr_name: "French",
+        level_basic: "Professional Working Proficiency",
+        title_summary: "Executive Summary & Strategic Vision",
+        summary_p1: "High-impact Chief Financial Officer (CFO) and Senior Financial Controller with an established record of building, restructuring, and optimizing entire financial operations from the ground up. Strategic leader managing monthly billings surpassing €120M, proven in turning traditional accounting structures into real-time business intelligence powerhouses.",
+        summary_bullet_1: "Cloud Reporting Architectures: Advanced Power BI models tied to live ERP feeds and cloud warehouses for board-level decision making.",
+        summary_bullet_2: "Next-Generation Automation: Deployed AI agents, custom Python scripts, Power Automate, and Harness to reconcile and streamline mission-critical workflows with zero discrepancies.",
+        title_experience: "Executive Experience & Leadership Track",
+        experience_count: "Executive Trajectory 2012 - 2026",
+        badge_latest: "Current Role / Latest Engagement",
+        role1_title: "Head of Finance / Financial Director",
+        role1_dates: "December 2025 - Present",
+        role1_desc1: "Greenfield Department Setup: Architected the accounting and tax department from scratch, leading a comprehensive data migration from external advisory agencies, resolving historical discrepancies, and establishing complete audit readiness.",
+        role1_desc2: "Technological & Analytical Modernization: Successfully instituted cost accounting, real-time board reporting dashboards in Power BI, and automated pipelines powered by Python scripts, Power Automate, Agentic AI, and Harness.",
+        role1_desc3: "Organizational Adoption & Compliance: Spearheaded change management across partners and staff, achieving 100% team-wide adoption. Full accountability over tax strategies, financial statements, and corporate governance.",
+        role2_title: "Head of Finance",
+        role2_dates: "January 2025 - November 2025",
+        role2_item1: "Comprehensive oversight of group accounting, tax filings, billing operations, and official annual account depositions with the Mercantile Registry.",
+        role2_item2: "Corporate transactions: entity incorporations, restructurings, liquidations, and close coordination with notaries and legal entities.",
+        role2_item3: "Automated Power BI reporting architecture hooked directly to ERP database feeds (treasury, live P&L, aging reports, intercompany balances).",
+        role2_item4: "Multijurisdictional group financial consolidation and reconciliations.",
+        role3_title: "Chief Financial Officer (CFO)",
+        role3_dates: "July 2024 - November 2024",
+        role3_item1: "Finance Department Setup: Built financial infrastructure from the ground up, deploying billing automation, ERP migration, and corporate tax architecture.",
+        role3_item2: "Automated Bank Reconciliations: Established dedicated reconciliation software, drastically shrinking bookkeeper error margins.",
+        role3_item3: "Corporate Finance: Steered capital increases, corporate loans, and ensured stringent regulatory compliance across operations.",
+        role3_item4: "Scenario Modeling: Formulated multi-scenario financial forecasts for board executives in the energy sector.",
+        role4_title: "Senior Financial, Accounting & Tax Advisor",
+        role4_dates: "January 2024 - May 2024",
+        role4_desc: "Advising high-net-worth clients and corporate entities. Representing corporate clients before the Spanish Tax Agency (AEAT), audit defense, and handling complex statutory forms (100, 151, 200, 202, 130, 111, 190, 115, 180, 303, 390, 349, 347, 720, 721).",
+        role5_title: "Financial Accountant & Group Controller",
+        role5_dates: "October 2022 - September 2023",
+        role5_item1: "Consolidated group accounts and statutory financial reporting across UK, Spain, and Sweden entities.",
+        role5_item2: "Cross-border reconciliations including investors, intercompany debt, major banking institutions, and vendor ledgers.",
+        role5_item3: "Cost control, governance enforcement, and cross-border group executive summaries.",
+        title_historic: "Key Historic Roles & Milestones",
+        hist_marketflow: "Head of Accounting & Finance for international entities in the UK, Albania, Cyprus, and Spain. Cross-border group reporting.",
+        hist_moneytrans: "Handling large data pipelines, currency pricing models, exchange margins, and national sales targets.",
+        hist_sabadell: "Treasury management, CIRBE submissions to the Bank of Spain, mortgage closings, and legal estate affairs.",
+        hist_malta: "Discounted cash flow (DCF) modeling for Malta-based private equity investment portfolios and offshore holding structures.",
+        title_education: "Higher Education & Postgraduate Degrees",
+        edu_ebis_dates: "In Progress · Completion Sept 2027",
+        edu_ebis_title: "Master in Agentic AI & Hyperautomation",
+        edu_ebis_school: "EBIS Business Tech School & Univ. Vitoria-Gasteiz",
+        edu_ebis_note: "Cutting-edge specialization in autonomous AI agent architectures, intelligent process automation (IPA), enterprise LLM orchestration, and hyperautomation workflows.",
+        edu_esic_note: "Specialization in enterprise valuation, M&A finance, strategic treasury, and management controlling.",
+        edu_uma_note: "Foundations of macroeconomic theory, corporate accounting, financial mathematics, and commercial tax law.",
+        title_leadership: "Leadership, Discipline & Social Impact",
+        lead_title1: "Elite Athletic Discipline",
+        lead_desc1: "Professional volleyball player for UMA for 2 years (ranked 3rd nationwide in Spain). Board member of Estepona Voley Club (2014). Proven resilience and stress mastery.",
+        lead_title2: "UMA Stock Investment Club",
+        lead_desc2: "Leadership positions, financial modeling, fundamental analysis, and options market evaluation.",
+        lead_title3: "Kind Surf Volunteer",
+        lead_desc3: "Therapeutic aquatic and animal-assisted motor development sessions for children with cerebral palsy and ASD.",
+        gdpr_text: "I hereby give my explicit consent for the processing of my personal data contained in this resume exclusively for executive hiring processes, in compliance with Article 6(1)(a) of Regulation (EU) 2016/679 (GDPR)."
+      }
+    };
+
+    let currentLang = 'es';
+
+    function switchLanguage(lang) {
+      currentLang = lang;
+      
+      // Update toggle button styles
+      const btnEs = document.getElementById('lang-es');
+      const btnEn = document.getElementById('lang-en');
+      
+      if (lang === 'es') {
+        btnEs.className = "px-3 py-1 text-xs font-semibold rounded-lg bg-amber-500 text-slate-950 shadow-sm transition";
+        btnEn.className = "px-3 py-1 text-xs font-semibold rounded-lg text-slate-300 hover:text-white transition";
+      } else {
+        btnEn.className = "px-3 py-1 text-xs font-semibold rounded-lg bg-amber-500 text-slate-950 shadow-sm transition";
+        btnEs.className = "px-3 py-1 text-xs font-semibold rounded-lg text-slate-300 hover:text-white transition";
+      }
+
+      // Update text nodes
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) {
+          el.innerHTML = i18n[lang][key];
+        }
+      });
+    }
+
+    // Role filtering functionality
+    function filterRoles(category) {
+      const cards = document.querySelectorAll('.role-card');
+      const btnAll = document.getElementById('btn-filter-all');
+      const btnCfo = document.getElementById('btn-filter-cfo');
+      const btnTech = document.getElementById('btn-filter-tech');
+
+      // Reset button styles
+      [btnAll, btnCfo, btnTech].forEach(btn => {
+        btn.className = "px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all duration-200";
+      });
+
+      if (category === 'all') {
+        btnAll.className = "px-3 py-1.5 rounded-lg text-slate-200 bg-slate-800 hover:text-white transition-all duration-200";
+        cards.forEach(card => card.classList.remove('hidden'));
+      } else if (category === 'cfo') {
+        btnCfo.className = "px-3 py-1.5 rounded-lg text-slate-200 bg-slate-800 hover:text-white transition-all duration-200";
+        cards.forEach(card => {
+          const tags = card.getAttribute('data-tags') || '';
+          if (tags.includes('cfo')) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      } else if (category === 'tech') {
+        btnTech.className = "px-3 py-1.5 rounded-lg text-slate-200 bg-slate-800 hover:text-white transition-all duration-200";
+        cards.forEach(card => {
+          const tags = card.getAttribute('data-tags') || '';
+          if (tags.includes('tech')) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      }
+    }
+
+    // High fidelity PDF export trigger
+    function triggerPrintPDF() {
+      // Ensure all cards are visible for the print layout
+      filterRoles('all');
+      window.print();
+    }
+  </script>
+</body>
+</html>
