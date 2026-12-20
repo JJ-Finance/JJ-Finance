@@ -684,9 +684,9 @@ function render(){
     `<a class="ct web" href="${WEB}?lang=${lang}" target="_blank" rel="noopener" data-tt="${esc(L.webT)}" data-tip="${esc(L.webTip)}"><span class="ic">${IC.globe}</span><span><small>${L.web}</small><b>${WEB.replace('https://','').replace(/\/$/,'')}</b></span></a>`+
     `<div class="ct"><span class="ic">${IC.pin}</span><span><small>${L.loc}</small><b>${esc(P.location)}</b></span></div>`+
     `<div class="ct"><span class="ic">${IC.car}</span><span><small>${L.mob}</small><b>${esc(P.mobility)}</b></span></div>`;
-  document.querySelectorAll('[data-plink]').forEach(a=>{ a.href = `${WEB}?lang=${lang}#${a.dataset.plink}`; a.target = '_blank'; a.rel = 'noopener'; if(a.dataset.pk) a.textContent = L['pl_'+a.dataset.pk]; });
-  $('#pFoot').href = `${WEB}?lang=${lang}`; $('#pFoot').innerHTML = `${esc(L.pFoot)} <b>${WEB.replace('https://','').replace(/\/$/,'')} ↗</b>`;
-  $('#webNote').innerHTML = `${esc(L.webPdf)} <a href="${WEB}?lang=${lang}">${WEB.replace('https://','').replace(/\/$/,'')}</a>`;
+  document.querySelectorAll('[data-plink]').forEach(a=>{ a.href = `${WEB}?lang=${lang}&from=pdf#${a.dataset.plink}`; a.target = '_blank'; a.rel = 'noopener'; if(a.dataset.pk) a.textContent = L['pl_'+a.dataset.pk]; });
+  $('#pFoot').href = `${WEB}?lang=${lang}&from=pdf`; $('#pFoot').innerHTML = `${esc(L.pFoot)} <b>${WEB.replace('https://','').replace(/\/$/,'')} ↗</b>`;
+  $('#webNote').innerHTML = `${esc(L.webPdf)} <a href="${WEB}?lang=${lang}&from=pdf">${WEB.replace('https://','').replace(/\/$/,'')}</a>`;
   $('#kpis').innerHTML = D.kpis.map(k=>`<div class="kpi" tabindex="0" data-tt="${esc(k.l)}" data-tip="${esc(k.tip)}"><div class="n" data-v="${k.v}">${kpiDone||reduce?fmtK(k,k.v):fmtK(k,0)}</div><div class="l">${esc(k.l)}</div></div>`).join('');
   $('#pSummary').textContent = P.summary;
   $('#pillars').innerHTML = P.bullets.map(([h,p],i)=>`<div class="pillar"><span class="ic">${[IC.team,IC.cloud,IC.bolt][i]}</span><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('');
@@ -828,9 +828,17 @@ $('#histMore').addEventListener('click',()=>{ histAll = !histAll; renderJobs(); 
 $('#filters').addEventListener('click',e=>{ const b = e.target.closest('button[data-f]'); if(!b) return; filter = b.dataset.f;
   document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed', x===b)); renderJobs(); });
 function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('show'),2000); }
-$('#dlBtn').addEventListener('click',()=>{ toast(L.printHint); setTimeout(()=>window.print(),700); });
+/* anonymous stats (GoatCounter, no cookies) */
+let dlFromBtn = false;
+function gcEvent(path, title){ try{ if(window.goatcounter && goatcounter.count) goatcounter.count({path, title, event:true}); }catch(e){} }
+document.addEventListener('click', e=>{ const a = e.target.closest('a[href]'); if(!a) return; const h = a.getAttribute('href');
+  if(h.startsWith('mailto:')) gcEvent('contacto-email', 'Contacto · email');
+  else if(h.startsWith('tel:')) gcEvent('contacto-telefono', 'Contacto · teléfono');
+  else if(h.includes('linkedin.com')) gcEvent('contacto-linkedin', 'Contacto · LinkedIn'); }, true);
+document.addEventListener('keydown', e=>{ if((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'p' || e.key === 'P')){ e.preventDefault(); gcEvent('pdf-imprimir-navegador', 'PDF · imprimir desde el navegador (Ctrl+P)'); dlFromBtn = true; gPrintOn(); toast(L.printHint); setTimeout(()=>window.print(), 700); } });
+$('#dlBtn').addEventListener('click',()=>{ gcEvent('pdf-boton-descargar', 'PDF · botón Descargar'); dlFromBtn = true; gPrintOn(); toast(L.printHint); setTimeout(()=>window.print(),700); });
 let saveF = null, printing = false;
-addEventListener('beforeprint',()=>{ printing = true; saveF = filter; filter = 'all'; renderJobs(); kpiDone = true; barsDone = true;
+addEventListener('beforeprint',()=>{ if(!dlFromBtn) gcEvent('pdf-imprimir-navegador', 'PDF · imprimir desde el navegador (Ctrl+P)'); dlFromBtn = false; printing = true; saveF = filter; filter = 'all'; renderJobs(); kpiDone = true; barsDone = true;
   document.querySelectorAll('#kpis .n').forEach((el,i)=>el.textContent = fmtK(D.kpis[i], D.kpis[i].v)); updateRadial(true); clearInterval(typed); $('#pRole').textContent = D.person.role; });
 addEventListener('afterprint',()=>{ printing = false; if(saveF!==null){ filter = saveF; saveF = null; } renderJobs(); });
 
@@ -1055,7 +1063,7 @@ function netIntro(){ if(netIntroDone) return; netIntroDone = true; if(G.intro < 
 let gSaved = null;
 const gPrintOn = ()=>{ if(G.printing) return; gSaved = {yaw:G.yaw, pitch:G.pitch}; G.printing = true; G.intro = 1; G.hover = G.sel = G.hub = null; G.yaw = .6; G.pitch = .18; gSaved.zoom = G.zoom; gSaved.panX = G.panX; gSaved.panY = G.panY; G.zoom = 1; G.panX = G.panY = 0; cancelAnimationFrame(G.raf); G.raf = 0;
   const cv = $('#gCanvas'); G.w = 1400; G.h = 760; G.dpr = 1.6; cv.width = Math.round(G.w*G.dpr); cv.height = Math.round(G.h*G.dpr); gDraw(performance.now());
-  try{ $('#gPimg').src = cv.toDataURL('image/png'); }catch(e){} };
+  try{ $('#gPimg').src = cv.toDataURL('image/jpeg', .9); }catch(e){} };
 addEventListener('beforeprint', gPrintOn);
 addEventListener('afterprint', ()=>{ G.printing = false; G.hub = null; if(gSaved){ G.yaw = gSaved.yaw; G.pitch = gSaved.pitch; G.zoom = gSaved.zoom || 1; G.panX = gSaved.panX || 0; G.panY = gSaved.panY || 0; } gResize(); gInfo(); gKick(); gDraw(performance.now()); });
 
@@ -1106,6 +1114,7 @@ else{
 }
 })();
 </script>
+<script data-goatcounter="https://jjfinance.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 </body>
