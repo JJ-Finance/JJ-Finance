@@ -142,6 +142,7 @@ a.ct:hover{border-color:var(--gold2);background:rgba(217,178,106,.08)}
 .c-fin{--cc:#d9b26a}.c-data{--cc:#38bdf8}.c-auto{--cc:#34d399}.c-erp{--cc:#a78bfa}.c-mgmt{--cc:#fb923c}
 .g-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .g-print,.g-pimg{display:none}
+.net-card.net-top{margin:0 0 56px}
 @media (max-width:640px){.g-zoom{right:12px}.gf-btns button{font-size:12px;padding:7px 11px}.g-filter{padding:10px}.net-card{padding:20px 16px 14px;margin-left:-8px;margin-right:-8px}.g-stage{margin:6px -16px 0;aspect-ratio:auto;min-height:0;display:flex;flex-direction:column}.g-stage canvas{position:relative;inset:auto;height:auto;aspect-ratio:1/1.05}.g-info{position:relative;left:auto;bottom:auto;width:auto;margin:4px 16px 12px;padding:11px 13px}.g-info .chips{max-height:64px}.g-leg .lh{display:none}.net-btns{width:100%}.net-btns button{flex:1}}
 @media print{.net-card{break-inside:avoid;box-shadow:none}.net-btns,.g-leg .lh,.g-info,.g-stage canvas,.g-zoom,.g-filter{display:none!important}.g-stage{aspect-ratio:auto;min-height:0;margin:6px 0 0}.g-pimg{display:block;width:100%;height:auto}
   .g-print{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative;margin-top:12px;font-size:11px;color:#a9b8cc;line-height:1.45}
@@ -530,6 +531,17 @@ footer{background:var(--navy);color:#a8b5c8;padding:48px 0 56px}
 
 <section class="block alt" id="competencias">
   <div class="wrap">
+    <div class="net-card net-top reveal" id="netCard">
+      <div class="net-head">
+        <div><div class="net-kick"><span></span><b id="netTitle"></b></div><p id="netSub"></p></div>
+        <div class="net-btns"><button type="button" id="gPlay"></button><button type="button" id="gReset"></button></div>
+      </div>
+      <div class="g-filter" role="group"><span class="gf-l" id="gFilterL"></span><div class="gf-btns" id="gLegHubs"></div></div>
+      <div class="g-stage" id="gStage"><div class="g-zoom"><button type="button" id="gZin">+</button><button type="button" id="gZout">−</button></div><canvas id="gCanvas" role="img" aria-describedby="gSr"></canvas><img class="g-pimg" id="gPimg" alt=""><div class="g-anchor" id="gAnchor"></div><div class="g-info" id="gInfo" aria-live="polite"></div></div>
+      <ul class="g-sr" id="gSr"></ul>
+      <div class="g-print" id="gPrint"></div>
+      <div class="g-leg"><span class="ls"><i></i><em id="legSyn"></em></span><span class="lh" id="legHover"></span></div>
+    </div>
     <div class="sec-head reveal"><div><div class="kicker" data-i18n="kSkills"></div><h2 data-i18n="hSkills"></h2><p data-i18n="pSkills"></p></div></div>
     <div class="capx reveal">
       <div class="cap-tabs" role="tablist" id="capTabs"></div>
@@ -543,17 +555,6 @@ footer{background:var(--navy);color:#a8b5c8;padding:48px 0 56px}
         <div class="rd-stat" id="rdStat"></div>
         <ol class="rd-legend" id="rdLegend"></ol>
       </div>
-    </div>
-    <div class="net-card reveal" id="netCard">
-      <div class="net-head">
-        <div><div class="net-kick"><span></span><b id="netTitle"></b></div><p id="netSub"></p></div>
-        <div class="net-btns"><button type="button" id="gPlay"></button><button type="button" id="gReset"></button></div>
-      </div>
-      <div class="g-filter" role="group"><span class="gf-l" id="gFilterL"></span><div class="gf-btns" id="gLegHubs"></div></div>
-      <div class="g-stage" id="gStage"><div class="g-zoom"><button type="button" id="gZin">+</button><button type="button" id="gZout">−</button></div><canvas id="gCanvas" role="img" aria-describedby="gSr"></canvas><img class="g-pimg" id="gPimg" alt=""><div class="g-anchor" id="gAnchor"></div><div class="g-info" id="gInfo" aria-live="polite"></div></div>
-      <ul class="g-sr" id="gSr"></ul>
-      <div class="g-print" id="gPrint"></div>
-      <div class="g-leg"><span class="ls"><i></i><em id="legSyn"></em></span><span class="lh" id="legHover"></span></div>
     </div>
     <div class="skills-grid" style="margin-top:20px">
       <div class="card reveal"><h3 data-i18n="areasTitle"></h3><div class="areas" id="areas"></div><div class="mini-h" data-i18n="softTitle"></div><div class="areas soft" id="soft"></div><div class="mini-h" id="sectTitle"></div><div class="areas sect" id="sectors"></div></div>
@@ -1098,5 +1099,7 @@ else{
 }
 })();
 </script>
+</body>
+</html>
 </body>
 </html>
